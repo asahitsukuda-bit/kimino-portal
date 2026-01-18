@@ -1,0 +1,84 @@
+@media print {
+    @page {
+        /* Minimize margins to max extent */
+        margin: 5mm;
+        size: landscape;
+    }
+
+    html,
+    body {
+        width: 100%;
+        /* remove forced heights that might trigger overflow quirks */
+        height: auto !important;
+        overflow: visible !important;
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Force scale down if needed (extreme measure) - usually 90% is safe */
+    body {
+        transform: scale(0.95);
+        transform-origin: top left;
+        width: 105%;
+        /* Compensate for scale */
+    }
+
+    /* Hide Navigation and UI */
+    nav,
+    header,
+    footer,
+    .no-print,
+    button,
+    input,
+    select,
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-info {
+        display: none !important;
+    }
+
+    /* Card/Panel Reset */
+    .glass-panel {
+        box-shadow: none !important;
+        border: none !important;
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+    }
+
+    /* Ensure Table fits */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        border: 1px solid #000 !important;
+        font-size: 9pt !important;
+        page-break-inside: auto;
+    }
+
+    th,
+    td {
+        border: 1px solid #000 !important;
+        padding: 2px !important;
+        height: auto !important;
+    }
+
+    /* Eliminate page breaks inside rows */
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    /* Hide empty blocks that might cause extra pages */
+    p:empty,
+    div:empty {
+        display: none !important;
+    }
+
+    /* Explicitly hide scrollbars */
+    ::-webkit-scrollbar {
+        display: none;
+    }
+}
